@@ -31,16 +31,15 @@ img { max-width: 100%; height: auto; }
   <p id="atbilde">Nospied pogu, lai redzētu rezultātu.</p>
 </div>
 <script>
-// Funkcija izpildās katru reizi, kad spēlētājs nospiež pogu.
 function paradit() {
-  // === GATAVĀ DAĻA — nolasa abus ievades laukus (nemaini) ===
+ 
   const vards = document.getElementById("vards").value;
   const skaits = Number(document.getElementById("skaits").value);
 
 
   const punkti = skaits * 10 + 5; // Piemērs: katra konfekte dod 10 punktus, un papildus 5 punkti par bonusu
 
-  // === GATAVĀ DAĻA — parāda aprēķināto atbildi lapā ===
+
   document.getElementById("atbilde").textContent = vards + ": " + punkti + " punkti";
 }
 </script>
