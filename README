@@ -1,0 +1,17 @@
+# Konfekšu lietus: konfektes
+
+Mērķis: Meiģini noķert saldumus ne vairāk kā 3 gājienos!
+
+## Noteikumi
+- Vietas: 5 vietas (pogas izveido `for` cikls)
+- Gājienu limits: 3
+- Punkti: 1. gājienā 35, 2. gājienā 25, 3. gājienā 15 (`atlikusie * 10 + 15`)
+- Ja 3 gājienos konfektes neatrodi, tad spēle beidzas ar 0 punktiem.
+
+## Faili
+- `index.html` — spēle
+- `README.md` — spēles apraksts
+
+## Atvēršana
+- GitHub projekta lapā spied Code → Download ZIP.
+- Izpako ZIP failu un atver `index.html` pārlūkā.

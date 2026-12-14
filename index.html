@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Konfekšu lietus</title>
 <style>
-/* Pamata izkārtojums — šīs rindas nemaini */
+
 body { font-family: Arial, sans-serif; max-width: 680px; margin: 24px auto; padding: 16px; line-height: 1.6; background-color: #f8fafc; color: #1e293b; }
 .panelis { background-color: #ffffff; border: 2px solid #cbd5e1; border-radius: 12px; padding: 18px; margin: 16px 0; }
 .panelis p { margin: 8px 0; }
@@ -38,16 +38,16 @@ const vietas = ["Mākoņi", "Ūdenskritums", "Konfekšu fabrika", "Veikals", "D�
 const dargumuVieta = "Ūdenskritums"; 
 const gajienuLimits = 3;
 
-// === SPĒLES STĀVOKĻA ATMIŅA ===
+
 const apmekletas = [];
 let gajieni = 0;
 let punkti = 0;
 let beigas = false;
 
-// Pielāgo sākuma uzrakstu izvēlētajam gājienu limitam.
+
 document.getElementById("gajieni").textContent = "Gājieni: 0 / " + gajienuLimits + " (atlikuši: " + gajienuLimits + ")";
 
-// === GATAVĀ DAĻA — cikls izveido vienu pogu katrai masīva vietai ===
+
 for (let i = 0; i < vietas.length; i = i + 1) {
   const poga = document.createElement("button");
   poga.textContent = vietas[i];
@@ -56,7 +56,7 @@ for (let i = 0; i < vietas.length; i = i + 1) {
 }
 
 function izveleties(vieta) {
-  // Ja spēle jau ir beigusies, tālākus klikšķus vairs nepieņem.
+    
   if (beigas) {
     return;
   }
@@ -65,23 +65,22 @@ function izveleties(vieta) {
   gajieni = gajieni + 1;
   const atlikusie = gajienuLimits - gajieni;
 
-  // === 2. UZDEVUMS — PAPILDINI ŠEIT: pievieno izvēlēto vietu masīvam apmekletas ===
+  apmekletas.push(vieta);
 
   let zina = "";
 
-  // === 2. UZDEVUMS — MAINI ŠEIT: punktu formula un trīs iznākumu paziņojumi ===
+
   if (vieta === dargumuVieta) {
-    punkti = 10;
-    zina = "Uzvara! " + speletajs + " atrada dārgumus vietā: " + vieta + "!";
+    punkti = punkti = atlikusie * 10 + 15;
+    zina = "Malacis! Esi uzvarējis!" + speletajs + " atradi kofektes vietā: " + vieta + "!";
     beigas = true;
   } else if (gajieni >= gajienuLimits) {
     punkti = 0;
-    zina = "Spēle galā, " + speletajs + "! Gājieni beigušies.";
+    zina = "Spēle beigusies, " + speletajs + "! Neatradi konfektes.. spēle neturpinās.";
     beigas = true;
   } else {
-    zina = "Šeit dārgumu nav (" + vieta + "). Atlikuši gājieni: " + atlikusie;
+    zina = "Šeit konfektes nav (" + vieta + "). Vēl vari meiģināt: " + atlikusie + "reizes";
   }
-
   document.getElementById("atbilde").textContent = zina;
   document.getElementById("gajieni").textContent = "Gājieni: " + gajieni + " / " + gajienuLimits + " (atlikuši: " + atlikusie + ")";
   document.getElementById("punkti").textContent = "Punkti: " + punkti;
